@@ -1,4 +1,5 @@
 import  data from "../data/posts.json";
+import PostCard from "../components/postcard";
 
 function Blog(){
     const posts = data.posts;
@@ -6,7 +7,7 @@ function Blog(){
         <div>
             <h1>Blog page</h1>
             {posts.map((post) =>(
-                <h3 key={post.id}>{post.title}</h3>
+                <PostCard key={post.id} post={post} />
             ))}
         </div>
     );
