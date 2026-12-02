@@ -7,9 +7,9 @@ function Blog() {
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState("الكل");
   const [currentPage, setCurrentPage] = useState(1);
+  const [view, setView] = useState("grid");
 
   const postsPerPage = 6;
-  const [view, setView] = useState("grid");
 
   const categories = ["الكل", ...new Set(posts.map((post) => post.category))];
 
@@ -25,7 +25,7 @@ function Blog() {
 
   return (
     <div>
-      <h1>Blog page</h1>
+      <h1>أحدث المقالات</h1>
 
       <input
         type="text"
@@ -37,7 +37,7 @@ function Blog() {
         }}
       />
 
-      <div>
+      <div className="cats">
         {categories.map((cat) => (
           <button
             key={cat}
@@ -50,18 +50,19 @@ function Blog() {
           </button>
         ))}
       </div>
-      <div>
-  <button onClick={() => setView("grid")}>Grid</button>
-  <button onClick={() => setView("list")}>List</button>
-</div>
 
-    <div className={view}>
-  {currentPosts.map((post) => (
-    <PostCard key={post.id} post={post} />
-  ))}
-</div>
+      <div className="cats">
+        <button onClick={() => setView("grid")}>Grid</button>
+        <button onClick={() => setView("list")}>List</button>
+      </div>
 
-      <div>
+      <div className={view}>
+        {currentPosts.map((post) => (
+          <PostCard key={post.id} post={post} />
+        ))}
+      </div>
+
+      <div className="pagination">
         {Array.from({ length: totalPages }, (_, i) => (
           <button key={i} onClick={() => setCurrentPage(i + 1)}>
             {i + 1}

@@ -14,6 +14,7 @@ function Navbar() {
       <nav>
         <NavLink to="/" end>الرئيسية</NavLink>
         <NavLink to="/blog">المدونة</NavLink>
+        <NavLink to="/about">من نحن</NavLink>
       </nav>
 
       <Link to="/blog" className="start-btn">ابدأ القراءة</Link>
