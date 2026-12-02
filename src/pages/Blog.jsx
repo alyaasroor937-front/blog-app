@@ -1,31 +1,68 @@
 import { useState } from "react";
-import  data from "../data/posts.json";
+import data from "../data/posts.json";
 import PostCard from "../components/postcard";
 
-function Blog(){
-    const posts = data.posts;
-    const [search,setSearch] = useState("");
-    const[category, setCategory] = useState("الكل");
-    const categories = ["الكل",...new Set(posts.map((post) =>post.category))];
-    const filteredPosts = posts.filter((post) =>
-    post.title.includes(search) && (category === "الكل" || post.category === category)
-    );
-    return(
-        <div>
-            <h1>Blog page</h1>
-            <input type="text" placeholder="ابحث عن تدوينه...." value={search} onChange={(e) => setSearch(e.target.value)}/>
-            <div>
-                {categories.map((cat) => (
-                    <button key={cat} onClick={() => setCategory(cat)}>{cat}</button>
-                ))}
-            </div>
-            {filteredPosts.map((post) =>(
-                <PostCard key={post.id} post={post}/>
-            ))}
-            {/* {posts.map((post) =>(
-                <PostCard key={post.id} post={post} />
-            ))} */}
-        </div>
-    );
+function Blog() {
+  const posts = data.posts;
+  const [search, setSearch] = useState("");
+  const [category, setCategory] = useState("الكل");
+  const [currentPage, setCurrentPage] = useState(1);
+
+  const postsPerPage = 6;
+
+  const categories = ["الكل", ...new Set(posts.map((post) => post.category))];
+
+  const filteredPosts = posts.filter(
+    (post) =>
+      post.title.includes(search) &&
+      (category === "الكل" || post.category === category)
+  );
+
+  const totalPages = Math.ceil(filteredPosts.length / postsPerPage);
+  const start = (currentPage - 1) * postsPerPage;
+  const currentPosts = filteredPosts.slice(start, start + postsPerPage);
+
+  return (
+    <div>
+      <h1>Blog page</h1>
+
+      <input
+        type="text"
+        placeholder="ابحث عن تدوينة..."
+        value={search}
+        onChange={(e) => {
+          setSearch(e.target.value);
+          setCurrentPage(1);
+        }}
+      />
+
+      <div>
+        {categories.map((cat) => (
+          <button
+            key={cat}
+            onClick={() => {
+              setCategory(cat);
+              setCurrentPage(1);
+            }}
+          >
+            {cat}
+          </button>
+        ))}
+      </div>
+
+      {currentPosts.map((post) => (
+        <PostCard key={post.id} post={post} />
+      ))}
+
+      <div>
+        {Array.from({ length: totalPages }, (_, i) => (
+          <button key={i} onClick={() => setCurrentPage(i + 1)}>
+            {i + 1}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
 }
+
 export default Blog;
