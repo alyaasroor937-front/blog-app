@@ -5,6 +5,7 @@ import Blog from "./pages/Blog";
 import BlogDetails from "./pages/BlogDetalis";
 import NotFound from "./pages/NotFoud";
 import About from "./pages/About";
+import Footer from "./components/Footer";
 function App() {
   return (
     <>
@@ -17,6 +18,7 @@ function App() {
       <Route path="*" element ={<NotFound/>}/>
       
     </Routes>
+    <Footer/>
     </>
   );
 }
