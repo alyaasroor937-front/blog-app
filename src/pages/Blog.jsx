@@ -9,6 +9,7 @@ function Blog() {
   const [currentPage, setCurrentPage] = useState(1);
 
   const postsPerPage = 6;
+  const [view, setView] = useState("grid");
 
   const categories = ["الكل", ...new Set(posts.map((post) => post.category))];
 
@@ -49,10 +50,16 @@ function Blog() {
           </button>
         ))}
       </div>
+      <div>
+  <button onClick={() => setView("grid")}>Grid</button>
+  <button onClick={() => setView("list")}>List</button>
+</div>
 
-      {currentPosts.map((post) => (
-        <PostCard key={post.id} post={post} />
-      ))}
+    <div className={view}>
+  {currentPosts.map((post) => (
+    <PostCard key={post.id} post={post} />
+  ))}
+</div>
 
       <div>
         {Array.from({ length: totalPages }, (_, i) => (
